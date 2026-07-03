@@ -1,0 +1,10 @@
+node_modules/
+.env
+ingest.log
+boot.log
+boot.err
+pid.txt
+
+# data/embeddings.json is intentionally committed: it's the pre-built JSCAD
+# docs index (public content, no secrets), so deploys don't need to re-run
+# the multi-minute ingest job or have GEMINI_API_KEY set at build time.
