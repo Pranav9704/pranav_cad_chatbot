@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>JSCAD Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Ask questions and get help with JSCAD, the JavaScript library for programmatic 2D/3D CAD design." />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">JSCAD Assistant</div>
+      <nav>
+        <a href="#what-is-jscad">What is JSCAD</a>
+        <a href="#example">Example</a>
+        <a href="#getting-started">Getting Started</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Write 3D models in JavaScript.<br />Get help from an assistant that knows JSCAD.</h1>
+      <p>
+        JSCAD is an open-source toolset for creating parametric 2D and 3D CAD designs as
+        code — perfect for reproducible, ready-to-print 3D models. This site's chat
+        assistant (bottom-right) is grounded in JSCAD's official docs, so you can ask it
+        real questions about the API, tutorials, and usage.
+      </p>
+      <a class="cta" href="https://openjscad.xyz/" target="_blank" rel="noopener">Try JSCAD in your browser</a>
+    </section>
+
+    <main>
+      <section id="what-is-jscad">
+        <h2>What is JSCAD?</h2>
+        <p>
+          JSCAD (formerly OpenJSCAD) lets you describe solid 3D models using JavaScript
+          functions instead of a mouse-driven CAD interface. Because your model is code,
+          it's version-controllable, parametric, and easy to script or generate
+          programmatically.
+        </p>
+        <p>
+          It runs in the browser at
+          <a href="https://openjscad.xyz/" target="_blank" rel="noopener">openjscad.xyz</a>,
+          or as a command-line tool via npm for local development and 3D-print pipelines.
+        </p>
+      </section>
+
+      <section id="example">
+        <h2>A quick example</h2>
+        <p>Subtracting a sphere from a cube using <code>@jscad/modeling</code>:</p>
+        <pre><code>const jscad = require('@jscad/modeling')
+const { cuboid, sphere } = jscad.primitives
+const { subtract } = jscad.booleans
+
+const main = () => {
+  const myCube = cuboid({ size: [10, 10, 10] })
+  const mySphere = sphere({ radius: 6 })
+  return subtract(myCube, mySphere)
+}
+
+module.exports = { main }</code></pre>
+        <p>Not sure how to modify this for your own shape? Ask the assistant.</p>
+      </section>
+
+      <section id="getting-started">
+        <h2>Getting started</h2>
+        <ol class="steps">
+          <li>Open <a href="https://openjscad.xyz/" target="_blank" rel="noopener">openjscad.xyz</a> to design directly in your browser — no install needed.</li>
+          <li>Or install the CLI/library via npm for local scripting and automated exports.</li>
+          <li>Write your model as a JavaScript function that returns a geometry (primitives, booleans, transforms, extrusions, etc.).</li>
+          <li>Export to STL, or other supported formats, for 3D printing or further processing.</li>
+        </ol>
+      </section>
+
+      <section id="resources">
+        <h2>Resources</h2>
+        <div class="links">
+          <a href="https://openjscad.xyz/docs/" target="_blank" rel="noopener">Official docs</a>
+          <a href="https://github.com/jscad/OpenJSCAD.org" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Unofficial JSCAD assistant &mdash; not affiliated with the JSCAD project.
+    </footer>
+
+    <script src="/widget/widget.js" data-api-url="/api/chat"></script>
+  </body>
+</html>
