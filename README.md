@@ -59,15 +59,42 @@ React, whatever), since it's just a script tag.
 
 ## Deploying the backend
 
-Any Node host works (Render, Fly.io, Railway, a VPS, etc.). Steps are the same everywhere:
+The repo is already git-initialized locally with an initial commit, includes a `Dockerfile`,
+and `data/embeddings.json` (the pre-built JSCAD index) is committed — so no host needs to
+run the ingest job or hold `GEMINI_API_KEY` at build time, only at runtime.
 
-1. Push this project to its own git repo.
-2. On your host: set `GEMINI_API_KEY` and `ALLOWED_ORIGINS` (your website's real origin,
-   e.g. `https://yourdomain.com`) as environment variables.
-3. Build command: `npm install`. Start command: `npm start`.
-4. Run `npm run ingest` once against production (or commit `data/embeddings.json` if you're
-   comfortable checking in the generated index — it's gitignored by default).
-5. Point the widget's `data-api-url` on your site at the deployed backend's `/api/chat`.
+### Option A: Render
+
+1. Push this repo to GitHub (`gh repo create` or create one manually on github.com, then
+   `git remote add origin <url> && git push -u origin master`).
+2. In the Render dashboard: New → Blueprint → connect the repo. It will pick up
+   `render.yaml` automatically (Docker runtime, free plan).
+3. When prompted, set the env vars marked `sync: false` in `render.yaml`:
+   `GEMINI_API_KEY` (your key) and `ALLOWED_ORIGINS` (your real site's origin,
+   e.g. `https://yourdomain.com`).
+4. Deploy. Render gives you a `https://jscad-chatbot.onrender.com`-style URL — that's your
+   `YOUR-BACKEND-DOMAIN` for the widget script tag below.
+
+### Option B: Fly.io
+
+1. Install the CLI and log in: `iwr https://fly.io/install.ps1 -useb | iex`, then `fly auth login`
+   (opens a browser).
+2. From this directory: `fly launch --no-deploy` (it will detect `fly.toml` — keep the
+   existing app name or rename it).
+3. Set secrets: `fly secrets set GEMINI_API_KEY=... ALLOWED_ORIGINS=https://yourdomain.com`.
+4. Deploy: `fly deploy`.
+5. Your backend is at `https://<app-name>.fly.dev`.
+
+### Option C: any other Node/Docker host (Railway, a VPS, etc.)
+
+1. Build command: `npm ci`. Start command: `npm start` (or just build/run the included
+   `Dockerfile` — it's self-contained).
+2. Set `GEMINI_API_KEY` and `ALLOWED_ORIGINS` as environment variables.
+3. Point the widget at whatever domain the host gives you.
+
+Either way, once deployed: hit `https://YOUR-BACKEND-DOMAIN/api/health` — it should return
+`{"ok":true,"indexed":true}`. If `indexed` is `false`, `data/embeddings.json` didn't make it
+into the deploy (check it wasn't excluded by the host's own ignore rules).
 
 ## Notes / things to tune
 
